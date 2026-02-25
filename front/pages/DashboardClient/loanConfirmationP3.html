@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Confirmación de Préstamo - FintechApp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b6a39",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112119",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <header
+        class="w-full bg-white dark:bg-[#1a2c24] border-b border-slate-200 dark:border-slate-800 px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="general.html" class="flex items-center gap-3">
+                <div class="size-8 text-primary">
+                    <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z"
+                            fill="currentColor"></path>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">FintechApp</h1>
+            </a>
+            <div class="flex items-center gap-8">
+                <nav class="hidden md:flex items-center gap-6">
+                    <a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors"
+                        href="general.html">Mis Préstamos</a>
+                    <a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors"
+                        href="clientProfile.html">Perfil</a>
+                    <a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors"
+                        href="#">Ayuda</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <div class="h-8 w-px bg-slate-200 dark:bg-slate-700 hidden md:block"></div>
+                    <a href="../../index.html"
+                        class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors">
+                        <span>Cerrar sesión</span>
+                    </a>
+                    <div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden ring-2 ring-white dark:ring-slate-800 shadow-sm"
+                        data-alt="User profile avatar placeholder"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAgRAJ-o8oODeMripRyZqR8Ko_UYIJ9v1S5xcY67x2oedDizrxuqtC7lsssWqhpF_Dnzsi-Y6pDoYiYVzrCEbja6PfkgR9cyh8FltgezaODUrNHU0FnDBXyiWYdiSHRRl88IKS9SZ7L3jFTxjCl525e_Z7EIjGYIjKdqRYuzU997Z_J_mM1mbYYQUFG1hjFuoblt7IfFRJKWdLqUUnD7HhpHcTdPHfF2-DY53SG3RKigpFdv7BFEmOr9FEUNDYrVWVN-0fSXwhMms"); background-size: cover; background-position: center;'>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="flex-grow flex justify-center py-10 px-4 md:px-8">
+        <div class="w-full max-w-4xl flex flex-col gap-8">
+            <!-- Hero / Status Banner -->
+            <div
+                class="bg-white dark:bg-[#1a2c24] rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+                <div
+                    class="bg-primary/5 dark:bg-primary/10 p-8 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+                    <div class="relative shrink-0">
+                        <div
+                            class="size-24 rounded-full bg-white dark:bg-[#1a2c24] flex items-center justify-center shadow-sm">
+                            <span class="material-symbols-outlined text-primary text-5xl">check_circle</span>
+                        </div>
+                        <div
+                            class="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-1 border-4 border-white dark:border-[#1a2c24]">
+                            <span class="material-symbols-outlined text-sm font-bold">thumb_up</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2 max-w-lg">
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">¡Solicitud Recibida!
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300 text-lg">Hemos recibido tu solicitud de préstamo y
+                            está siendo procesada por nuestro equipo.</p>
+                    </div>
+                </div>
+                <!-- Timeline Stepper -->
+                <div class="p-8 border-t border-slate-100 dark:border-slate-800">
+                    <div class="relative">
+                        <!-- Connecting Line -->
+                        <div class="absolute top-5 left-4 right-4 h-0.5 bg-slate-100 dark:bg-slate-700 z-0">
+                            <div class="h-full bg-primary w-1/2 transition-all duration-1000 ease-out"></div>
+                        </div>
+                        <div class="relative z-10 grid grid-cols-4 gap-4 text-center">
+                            <!-- Step 1: Completed -->
+                            <div class="flex flex-col items-center gap-3 group">
+                                <div
+                                    class="size-10 rounded-full bg-primary text-white flex items-center justify-center shadow-md ring-4 ring-white dark:ring-[#1a2c24]">
+                                    <span class="material-symbols-outlined text-xl">description</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-bold text-primary">Solicitud</span>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">Completada</span>
+                                </div>
+                            </div>
+                            <!-- Step 2: Active/Processing -->
+                            <div class="flex flex-col items-center gap-3 group">
+                                <div
+                                    class="size-10 rounded-full bg-primary text-white flex items-center justify-center shadow-md ring-4 ring-white dark:ring-[#1a2c24] animate-pulse">
+                                    <span class="material-symbols-outlined text-xl">manage_search</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-bold text-primary">En Revisión</span>
+                                    <span
+                                        class="text-xs font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full mt-1">En
+                                        proceso</span>
+                                </div>
+                            </div>
+                            <!-- Step 3: Pending -->
+                            <div class="flex flex-col items-center gap-3 group">
+                                <div
+                                    class="size-10 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-600 text-slate-300 dark:text-slate-500 flex items-center justify-center ring-4 ring-white dark:ring-[#1a2c24]">
+                                    <span class="material-symbols-outlined text-xl">gavel</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span
+                                        class="text-sm font-medium text-slate-400 dark:text-slate-500">Aprobación</span>
+                                    <span class="text-xs text-slate-400 dark:text-slate-600">Pendiente</span>
+                                </div>
+                            </div>
+                            <!-- Step 4: Pending -->
+                            <div class="flex flex-col items-center gap-3 group">
+                                <div
+                                    class="size-10 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-600 text-slate-300 dark:text-slate-500 flex items-center justify-center ring-4 ring-white dark:ring-[#1a2c24]">
+                                    <span class="material-symbols-outlined text-xl">payments</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-medium text-slate-400 dark:text-slate-500">Depósito</span>
+                                    <span class="text-xs text-slate-400 dark:text-slate-600">Pendiente</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Details Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Loan Summary Card -->
+                <div
+                    class="bg-white dark:bg-[#1a2c24] rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-6 flex flex-col gap-6">
+                    <div class="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-700">
+                        <div class="p-2 bg-primary/10 rounded-lg text-primary">
+                            <span class="material-symbols-outlined">receipt_long</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Resumen del Préstamo</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-y-6 gap-x-4">
+                        <div class="flex flex-col gap-1">
+                            <span
+                                class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-medium">Monto
+                                Aprobado</span>
+                            <span class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">$15,000
+                                MXN</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span
+                                class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-medium">Folio</span>
+                            <span
+                                class="text-base font-medium text-slate-700 dark:text-slate-200 font-mono">FN-238492</span>
+                        </div>
+                        <div class="flex flex-col gap-1 col-span-2">
+                            <span
+                                class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-medium">Cuenta
+                                de Depósito</span>
+                            <div class="flex items-center gap-2">
+                                <div
+                                    class="size-6 bg-blue-900 rounded flex items-center justify-center text-white text-[10px] font-bold">
+                                    BBVA</div>
+                                <span class="text-base font-medium text-slate-700 dark:text-slate-200">**** 1234</span>
+                                <span
+                                    class="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs rounded font-medium">Verificada</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1 col-span-2">
+                            <span
+                                class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-medium">Fecha
+                                Estimada de Depósito</span>
+                            <div class="flex items-center gap-2 text-primary">
+                                <span class="material-symbols-outlined text-lg">calendar_today</span>
+                                <span class="text-base font-bold">15 de Octubre, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Actions & Support Card -->
+                <div class="flex flex-col gap-6">
+                    <!-- Contract Download Action -->
+                    <div
+                        class="bg-primary rounded-xl shadow-lg p-6 text-white relative overflow-hidden group cursor-pointer transition-transform hover:-translate-y-1">
+                        <div class="absolute top-0 right-0 p-8 opacity-10 transform translate-x-1/4 -translate-y-1/4">
+                            <span class="material-symbols-outlined text-9xl">contract</span>
+                        </div>
+                        <div class="relative z-10 flex flex-col gap-4">
+                            <div>
+                                <h3 class="text-lg font-bold">Contrato Digital</h3>
+                                <p class="text-primary-100 text-sm opacity-90 mt-1">Descarga y guarda una copia de tu
+                                    contrato firmado para tus registros.</p>
+                            </div>
+                            <button
+                                class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white border border-white/40 rounded-lg px-4 py-3 flex items-center justify-center gap-2 font-bold transition-all w-full mt-2">
+                                <span class="material-symbols-outlined">download</span>
+                                <span>Descargar Contrato (PDF)</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Help / Next Steps -->
+                    <div
+                        class="bg-white dark:bg-[#1a2c24] rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-6 flex-grow">
+                        <div class="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-700 mb-4">
+                            <div
+                                class="p-2 bg-slate-100 dark:bg-slate-700 rounded-lg text-slate-600 dark:text-slate-300">
+                                <span class="material-symbols-outlined">help</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">¿Qué sigue?</h3>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex gap-3">
+                                <span class="material-symbols-outlined text-primary shrink-0">check_circle</span>
+                                <p class="text-sm text-slate-600 dark:text-slate-300">Validaremos tus documentos en las
+                                    próximas 24 horas.</p>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="material-symbols-outlined text-primary shrink-0">check_circle</span>
+                                <p class="text-sm text-slate-600 dark:text-slate-300">Recibirás una notificación por SMS
+                                    cuando el depósito esté listo.</p>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="material-symbols-outlined text-slate-400 shrink-0">info</span>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Si tienes dudas, contáctanos al <a
+                                        class="text-primary hover:underline font-medium" href="#">800-123-4567</a>.</p>
+                            </li>
+                        </ul>
+                        <div class="mt-6">
+                            <a href="general.html"
+                                class="w-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-900 dark:text-white font-bold py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">home</span>
+                                <span>Ir al Dashboard</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer Image Banner (Trust) -->
+            <div
+                class="mt-4 rounded-xl overflow-hidden relative h-32 md:h-40 flex items-center justify-center bg-gradient-to-r from-slate-900 to-[#1a2c24]">
+                <div class="absolute inset-0 bg-cover bg-center opacity-30"
+                    data-alt="Abstract secure financial pattern background"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4C8-mr95XR8JwupxdXKSIdorIHppggurO7cnyDUpzUfKG2XHW1gjaoZH-hAQCYRxeLUSS21Llm2TCOyuVscligYFRqd3XjyoyCpypkY0jaXTeoQ36T_pJDxJWS8BKNl35GGv-6O9fl1jF8t133NKoKHR7BGnmfn14aY47npD-_55fXYGAklsJ9WVEpIqsqCEE-gPtS-h-0Tilqrs3bw_RScAQ6Pen2HRNhdK2wh-GKqKeC0CPKTo_-IrIzyyS4wxUCTMWxZgnYe4");'>
+                </div>
+                <div class="relative z-10 text-center px-4">
+                    <p class="text-white/80 text-sm md:text-base font-medium mb-1">Tu seguridad es nuestra prioridad</p>
+                    <div class="flex items-center justify-center gap-6 opacity-70 grayscale">
+                        <!-- Mock Logos for Trust -->
+                        <div class="h-6 w-16 bg-white/20 rounded"></div>
+                        <div class="h-8 w-8 bg-white/20 rounded-full"></div>
+                        <div class="h-6 w-20 bg-white/20 rounded"></div>
+                    </div>
+                </div>
+            </div>
+            <footer class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 text-center pb-4">
+                <p class="text-sm text-slate-500 dark:text-slate-400">© 2026 NóminaApp. Todos los derechos reservados.
+                </p>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Creado con ❤️ por IsaDevs</p>
+            </footer>
+        </div>
+    </main>
+</body>
+
+</html>

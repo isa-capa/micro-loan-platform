@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mi Perfil - Préstamos de Nómina</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b6a39",
+                        "primary-dark": "#064e2a",
+                        "primary-light": "#dcfce7",
+                        "background-light": "#f8fcfa",
+                        "background-dark": "#112119",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e24",
+                        "text-main": "#0e1b14",
+                        "text-secondary": "#4e9772",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: rgba(11, 106, 57, 0.05);
+        }
+
+        .sidebar-link.active {
+            background-color: #e7f3ed;
+            color: #0b6a39;
+        }
+
+        .sidebar-link.active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+            color: #0b6a39;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex overflow-hidden">
+    <aside
+        class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark flex flex-col h-screen fixed left-0 top-0 z-10 transition-transform duration-300">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700/50">
+            <div class="flex items-center gap-3">
+                <div class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shadow-sm border-2 border-primary/20"
+                    data-alt="Portrait of a smiling employee"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKjfOr2RTMxSVi-MWHlnK6u_yhnqtyLnYNKjQ6f2HdcITX6IGHfoynqj_Gwh8ogsozEefSfR82TuiBn1bsCTgf0S8DBXl3HWKbv1WAjB3XSryPTWa3yNDP8ffF4wW5Bw63vxXcqrDm6UcDfa4RUSESNqtnsTiYo3w8pd8vVwQkqTLVSwNG1yryNf2IDNCCtCvgHitMwR6kW_35EuagskTmu95F1XtPH8iytCRcWfjyAjstp-UFjLuQz8jyiEuQ-Z7fI1WCGuDxkDQ");'>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-text-main dark:text-white text-sm font-semibold leading-tight">Juan Pérez</h1>
+                    <p class="text-text-secondary dark:text-emerald-400/80 text-xs font-medium">ID: 84930</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <a class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg group text-slate-600 dark:text-slate-300"
+                href="general.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">home</span>
+                <span class="text-sm font-medium">Inicio</span>
+            </a>
+            <a class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg group text-slate-600 dark:text-slate-300"
+                href="applyForLoanP1.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">monetization_on</span>
+                <span class="text-sm font-medium">Solicitar préstamo</span>
+            </a>
+            <a class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg group text-slate-600 dark:text-slate-300"
+                href="controlPayments.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">table_chart</span>
+                <span class="text-sm font-medium">Mi corrida de pagos</span>
+            </a>
+            <a class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg group text-slate-600 dark:text-slate-300"
+                href="LegalDoc.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">description</span>
+                <span class="text-sm font-medium">Documentos legales</span>
+            </a>
+            <a class="sidebar-link active flex items-center gap-3 px-3 py-2.5 rounded-lg group"
+                href="clientProfile.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">person</span>
+                <span class="text-sm font-medium">Perfil</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-100 dark:border-slate-700/50">
+            <a href="../../index.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400 transition-colors w-full rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="text-sm font-medium">Cerrar sesión</span>
+            </a>
+        </div>
+    </aside>
+    <main class="flex-1 ml-64 p-8 overflow-y-auto h-screen bg-background-light dark:bg-background-dark">
+        <div class="max-w-5xl mx-auto space-y-8 pb-10">
+            <div
+                class="flex justify-between items-end flex-wrap gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <div class="flex flex-col gap-1">
+                    <h2 class="text-3xl font-bold text-text-main dark:text-white tracking-tight">Mi Perfil</h2>
+                    <p class="text-text-secondary dark:text-emerald-400/80">Gestiona tu información personal y
+                        configuración de seguridad</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button
+                        class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium shadow-sm transition-colors text-sm flex items-center gap-2">
+                        <span class="material-symbols-outlined text-lg">save</span>
+                        Guardar cambios
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-8">
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-text-main dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">badge</span>
+                                Información Personal
+                            </h3>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-8 mb-8 items-start">
+                            <div class="relative group mx-auto md:mx-0">
+                                <div class="h-28 w-28 rounded-full bg-cover bg-center border-4 border-white dark:border-slate-700 shadow-md"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKjfOr2RTMxSVi-MWHlnK6u_yhnqtyLnYNKjQ6f2HdcITX6IGHfoynqj_Gwh8ogsozEefSfR82TuiBn1bsCTgf0S8DBXl3HWKbv1WAjB3XSryPTWa3yNDP8ffF4wW5Bw63vxXcqrDm6UcDfa4RUSESNqtnsTiYo3w8pd8vVwQkqTLVSwNG1yryNf2IDNCCtCvgHitMwR6kW_35EuagskTmu95F1XtPH8iytCRcWfjyAjstp-UFjLuQz8jyiEuQ-Z7fI1WCGuDxkDQ");'>
+                                </div>
+                                <button
+                                    class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-lg hover:bg-primary-dark transition-colors border-2 border-white dark:border-slate-800"
+                                    title="Cambiar foto">
+                                    <span class="material-symbols-outlined text-sm">edit</span>
+                                </button>
+                            </div>
+                            <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="space-y-1.5">
+                                    <label
+                                        class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Nombre(s)</label>
+                                    <input
+                                        class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm font-medium"
+                                        type="text" value="Juan" />
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label
+                                        class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Apellidos</label>
+                                    <input
+                                        class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm font-medium"
+                                        type="text" value="Pérez González" />
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Correo
+                                        Electrónico</label>
+                                    <input
+                                        class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm font-medium"
+                                        type="email" value="juan.perez@empresa.com" />
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Teléfono
+                                        Celular</label>
+                                    <input
+                                        class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm font-medium"
+                                        type="tel" value="55 1234 5678" />
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="border-t border-slate-100 dark:border-slate-700 pt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="space-y-1.5 md:col-span-2">
+                                <label
+                                    class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Dirección</label>
+                                <input
+                                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-sm font-medium"
+                                    type="text" value="Av. Reforma 222, Colonia Juárez, CDMX" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">RFC</label>
+                                <input
+                                    class="w-full bg-slate-100 dark:bg-slate-900 border border-transparent text-slate-500 dark:text-slate-400 rounded-lg px-3 py-2.5 cursor-not-allowed text-sm font-medium opacity-80"
+                                    disabled="" type="text" value="PEJU900101HDF" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">CURP</label>
+                                <input
+                                    class="w-full bg-slate-100 dark:bg-slate-900 border border-transparent text-slate-500 dark:text-slate-400 rounded-lg px-3 py-2.5 cursor-not-allowed text-sm font-medium opacity-80"
+                                    disabled="" type="text" value="PEJU900101HDFRRA09" />
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-6 relative overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 dark:bg-emerald-900/10 rounded-bl-full pointer-events-none">
+                        </div>
+                        <div class="flex items-center justify-between mb-6 relative z-10">
+                            <h3 class="text-lg font-bold text-text-main dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">work</span>
+                                Datos Laborales
+                            </h3>
+                            <button
+                                class="text-primary hover:text-primary-dark text-sm font-medium flex items-center gap-1 hover:underline decoration-primary/30 underline-offset-4">
+                                Solicitar actualización
+                                <span class="material-symbols-outlined text-sm">open_in_new</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8 relative z-10">
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Empresa</p>
+                                <p class="font-semibold text-text-main dark:text-white flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                    Tech Solutions S.A. de C.V.
+                                </p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Puesto</p>
+                                <p class="font-semibold text-text-main dark:text-white">Desarrollador Senior</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Salario Mensual Bruto</p>
+                                <p class="font-semibold text-text-main dark:text-white">$35,000.00 MXN</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Fecha de Ingreso</p>
+                                <p class="font-semibold text-text-main dark:text-white">15 Enero, 2021</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Número de Empleado</p>
+                                <p
+                                    class="font-mono text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded inline-block text-sm">
+                                    84930</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Esquema de Nómina</p>
+                                <p class="font-semibold text-text-main dark:text-white">Quincenal</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+                            <div
+                                class="bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900/30 rounded-lg p-4 flex gap-3">
+                                <span
+                                    class="material-symbols-outlined text-amber-600 dark:text-amber-500 shrink-0">info</span>
+                                <div class="text-sm text-amber-800 dark:text-amber-200">
+                                    <p class="font-medium mb-0.5">Información verificada por RH</p>
+                                    <p class="opacity-90">Estos datos determinan tu capacidad de crédito. Si hay un
+                                        error, solicita una actualización inmediatamente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-1 space-y-8">
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-6">
+                        <h3 class="text-lg font-bold text-text-main dark:text-white flex items-center gap-2 mb-6">
+                            <span class="material-symbols-outlined text-primary">security</span>
+                            Seguridad
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-900 dark:text-slate-200 mb-4">Contraseña
+                                </h4>
+                                <div class="space-y-4">
+                                    <div class="space-y-1.5">
+                                        <label class="text-xs font-medium text-slate-500">Contraseña actual</label>
+                                        <input
+                                            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                                            placeholder="••••••••" type="password" />
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label class="text-xs font-medium text-slate-500">Nueva contraseña</label>
+                                        <input
+                                            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                                            type="password" />
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label class="text-xs font-medium text-slate-500">Confirmar nueva
+                                            contraseña</label>
+                                        <input
+                                            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                                            type="password" />
+                                    </div>
+                                    <button
+                                        class="w-full py-2 px-4 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors">
+                                        Actualizar contraseña
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="border-t border-slate-100 dark:border-slate-800 my-6"></div>
+                            <div>
+                                <div class="flex items-start justify-between mb-2">
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-slate-900 dark:text-slate-200">
+                                            Autenticación en 2 pasos</h4>
+                                        <p class="text-xs text-slate-500 mt-1 pr-4">Añade una capa extra de seguridad a
+                                            tu cuenta.</p>
+                                    </div>
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input checked="" class="sr-only peer" type="checkbox" value="" />
+                                        <div
+                                            class="relative w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary">
+                                        </div>
+                                    </label>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 mt-3 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 p-2 rounded border border-emerald-100 dark:border-emerald-900/30">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                    Activado vía SMS (***-***-5678)
+                                </div>
+                            </div>
+                            <div class="border-t border-slate-100 dark:border-slate-800 my-6"></div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-900 dark:text-slate-200 mb-3">Sesiones
+                                    activas</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="material-symbols-outlined text-slate-400">laptop_mac</span>
+                                        <div class="flex-1">
+                                            <p class="text-xs font-medium text-text-main dark:text-white">Macbook Pro -
+                                                CDMX</p>
+                                            <p class="text-[10px] text-emerald-500 font-medium">Sesión actual</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 opacity-60">
+                                        <span class="material-symbols-outlined text-slate-400">smartphone</span>
+                                        <div class="flex-1">
+                                            <p class="text-xs font-medium text-text-main dark:text-white">iPhone 13 -
+                                                CDMX</p>
+                                            <p class="text-[10px] text-slate-500">Hace 2 días</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button
+                                    class="mt-4 text-xs text-red-500 hover:text-red-700 font-medium flex items-center gap-1">
+                                    Cerrar todas las otras sesiones
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-red-100 dark:border-red-900/30 p-6">
+                        <h3 class="text-sm font-bold text-red-600 dark:text-red-400 mb-2">Zona de Peligro</h3>
+                        <p class="text-xs text-slate-500 mb-4">Si desactivas tu cuenta, no podrás solicitar nuevos
+                            préstamos.</p>
+                        <button
+                            class="text-xs border border-red-200 dark:border-red-900 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 px-3 py-1.5 rounded-lg transition-colors font-medium">
+                            Desactivar cuenta
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <footer class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 text-center pb-4">
+                <p class="text-sm text-slate-500 dark:text-slate-400">© 2026 NóminaApp. Todos los derechos reservados.
+                </p>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Creado con ❤️ por IsaDevs</p>
+            </footer>
+        </div>
+    </main>
+
+</body>
+
+</html>

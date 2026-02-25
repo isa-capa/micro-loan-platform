@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NóminaApp - Préstamos de Nómina</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0B6B3A",
+                        "primary-dark": "#064e29",
+                        "secondary": "#DFF5E1",
+                        "background-light": "#F8FCFA",
+                        "background-dark": "#0e1b14",
+                        "text-main": "#0e1b14",
+                        "text-muted": "#4e9772",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-text-main antialiased selection:bg-primary/20 selection:text-primary">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 w-full border-b border-[#e7f3ed] bg-background-light/80 backdrop-blur-md">
+            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-2">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
+                        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-text-main">NóminaApp</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium text-text-main hover:text-primary transition-colors"
+                        href="#">Inicio</a>
+                    <a class="text-sm font-medium text-text-main hover:text-primary transition-colors"
+                        href="#beneficios">Beneficios</a>
+                    <a class="text-sm font-medium text-text-main hover:text-primary transition-colors"
+                        href="#como-funciona">Cómo funciona</a>
+                    <a class="text-sm font-medium text-text-main hover:text-primary transition-colors"
+                        href="#faq">Ayuda</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <a class="hidden sm:flex items-center justify-center rounded-lg px-4 py-2 text-sm font-bold text-primary hover:bg-secondary/50 transition-colors"
+                        href="front/pages/login.html">
+                        Ingresar
+                    </a>
+                    <a class="flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-primary-dark transition-colors"
+                        href="front/pages/registrationP1.html">
+                        Solicitar préstamo
+                    </a>
+                </div>
+            </div>
+        </header>
+        <main class="flex-1">
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden py-16 sm:py-24 lg:py-32">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+                        <div class="lg:col-span-6 flex flex-col justify-center text-center lg:text-left">
+                            <h1
+                                class="text-4xl font-black tracking-tight text-text-main sm:text-5xl md:text-6xl lg:leading-tight">
+                                Préstamos de Nómina <span class="text-primary">Rápidos y Seguros</span>
+                            </h1>
+                            <p class="mt-6 text-lg text-text-muted">
+                                Accede a tu dinero cuando lo necesites. Sin aval, 100% digital y transparente. Tu nómina
+                                es tu garantía.
+                            </p>
+                            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                                <a class="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-dark transition-all hover:scale-[1.02]"
+                                    href="front/pages/registrationP1.html">
+                                    Solicitar préstamo
+                                </a>
+                                <a class="inline-flex items-center justify-center rounded-xl bg-secondary text-primary px-6 py-3.5 text-base font-bold hover:bg-[#ccebd0] transition-all hover:scale-[1.02]"
+                                    href="front/pages/login.html">
+                                    Ingresar al sistema
+                                </a>
+                            </div>
+                            <div
+                                class="mt-8 flex items-center justify-center lg:justify-start gap-4 text-sm text-text-muted">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                    <span>Regulado por CONDUSEF</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[18px]">lock</span>
+                                    <span>Datos encriptados</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-16 sm:mt-24 lg:col-span-6 lg:mt-0 relative">
+                            <div class="relative mx-auto w-full max-w-[500px] lg:max-w-none">
+                                <div class="relative aspect-square overflow-hidden rounded-2xl bg-secondary/30">
+                                    <img alt="Happy person using mobile banking app" class="h-full w-full object-cover"
+                                        data-alt="Happy person looking at phone smiling"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN965lUVamdlIsrKG5n7eOr3vsOPId3DaYjYOnSgSlwy3INo8gKHxmnJB3TNpb3IPsV6lDCTPe_VGNP-mucE_N6VX3cDQ49XfHK63NGZ-t-Zd7ICfLNgsxmOreF7yuVaISuqOpbbws8QRh1LbR4yZXca09u7VB4XZgLfGj3HB629SbS-_Pon3vGFNwoD9gn3R7tFz8E4D-DQyJNnIbLVRsnCuR4cpakiP8qbqSvEUZbtlENfwmj_SleSeagcg9I7FeDRfPJFcdvj8" />
+                                    <!-- Floating Card 1 -->
+                                    <div
+                                        class="absolute -bottom-6 -left-6 z-10 hidden sm:block rounded-xl bg-white p-4 shadow-xl border border-secondary">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-green-600">
+                                                <span class="material-symbols-outlined">attach_money</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs text-gray-500">Préstamo Aprobado</p>
+                                                <p class="text-base font-bold text-gray-900">$15,000 MXN</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Floating Card 2 -->
+                                    <div
+                                        class="absolute -right-6 top-10 z-10 hidden sm:block rounded-xl bg-white p-4 shadow-xl border border-secondary">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                                                <span class="material-symbols-outlined">schedule</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs text-gray-500">Tiempo de respuesta</p>
+                                                <p class="text-base font-bold text-gray-900">Inmediata</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Benefits Section -->
+            <section class="py-16 bg-white" id="beneficios">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-3xl font-bold tracking-tight text-text-main sm:text-4xl">¿Por qué elegir
+                            NóminaApp?</h2>
+                        <p class="mt-4 text-lg text-text-muted">Diseñamos préstamos justos y transparentes para que
+                            tomes el control de tus finanzas sin complicaciones.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div
+                            class="group relative rounded-2xl border border-gray-100 bg-background-light p-8 transition-all hover:shadow-lg hover:border-secondary">
+                            <div
+                                class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-2xl">verified_user</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-main mb-3">Sin aval ni garantías</h3>
+                            <p class="text-text-muted">Olvídate de papeleos complicados. Tu trabajo es tu mejor
+                                respaldo, no necesitas dejar bienes en garantía.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div
+                            class="group relative rounded-2xl border border-gray-100 bg-background-light p-8 transition-all hover:shadow-lg hover:border-secondary">
+                            <div
+                                class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-2xl">smartphone</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-main mb-3">100% Digital</h3>
+                            <p class="text-text-muted">Todo el proceso es en línea, desde la solicitud hasta la firma
+                                del contrato. Sin filas ni sucursales.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div
+                            class="group relative rounded-2xl border border-gray-100 bg-background-light p-8 transition-all hover:shadow-lg hover:border-secondary">
+                            <div
+                                class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-2xl">bolt</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-main mb-3">Respuesta Inmediata</h3>
+                            <p class="text-text-muted">Nuestra tecnología evalúa tu solicitud en segundos. Si es
+                                aprobada, recibes el dinero el mismo día.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- How it Works Section -->
+            <section class="py-16 bg-secondary/20" id="como-funciona">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h2 class="text-3xl font-bold tracking-tight text-text-main sm:text-4xl mb-6">Tu préstamo en
+                                3 simples pasos</h2>
+                            <p class="text-lg text-text-muted mb-8">Nuestro proceso está optimizado para ser lo más
+                                sencillo posible. Solo necesitas tu identificación y comprobante de nómina.</p>
+                            <div class="space-y-8 relative">
+                                <!-- Connecting line -->
+                                <div class="absolute left-[19px] top-4 bottom-10 w-0.5 bg-gray-200"></div>
+                                <!-- Step 1 -->
+                                <div class="relative flex gap-6">
+                                    <div
+                                        class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white border-2 border-primary text-primary font-bold shadow-sm">
+                                        1
+                                    </div>
+                                    <div class="pt-1">
+                                        <h3 class="text-lg font-bold text-text-main">Regístrate en la plataforma</h3>
+                                        <p class="mt-2 text-text-muted">Crea tu cuenta en minutos proporcionando tus
+                                            datos básicos y subiendo tu identificación oficial.</p>
+                                    </div>
+                                </div>
+                                <!-- Step 2 -->
+                                <div class="relative flex gap-6">
+                                    <div
+                                        class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white border-2 border-primary text-primary font-bold shadow-sm">
+                                        2
+                                    </div>
+                                    <div class="pt-1">
+                                        <h3 class="text-lg font-bold text-text-main">Solicita tu monto</h3>
+                                        <p class="mt-2 text-text-muted">Elige cuánto necesitas y el plazo para pagar.
+                                            Verás claramente cuánto pagarás cada quincena.</p>
+                                    </div>
+                                </div>
+                                <!-- Step 3 -->
+                                <div class="relative flex gap-6">
+                                    <div
+                                        class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white font-bold shadow-sm">
+                                        3
+                                    </div>
+                                    <div class="pt-1">
+                                        <h3 class="text-lg font-bold text-text-main">Recibe tu dinero</h3>
+                                        <p class="mt-2 text-text-muted">Una vez aprobado y firmado digitalmente,
+                                            transferimos el dinero a tu cuenta de nómina inmediatamente.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-10">
+                                <button
+                                    class="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 text-base font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-dark transition-all">
+                                    Comenzar ahora
+                                    <span class="material-symbols-outlined ml-2 text-lg">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="relative h-full min-h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl">
+                            <img alt="Mobile app interface showing loan options"
+                                class="absolute inset-0 h-full w-full object-cover"
+                                data-alt="Phone in hand showing banking app interface"
+                                src="https://img.freepik.com/fotos-premium/gerente-mujer-alegre-usando-laptop_251859-2664.jpg?semt=ais_user_personalization&w=740&q=80" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+                                <div class="text-white">
+                                    <p class="font-bold text-xl">Gestión simple</p>
+                                    <p class="text-sm text-gray-200">Todo desde tu celular</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- FAQ Section -->
+            <section class="py-16 bg-white" id="faq">
+                <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold tracking-tight text-text-main">Preguntas Frecuentes</h2>
+                        <p class="mt-4 text-text-muted">Resolvemos tus dudas principales sobre nuestros préstamos.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <!-- FAQ Item 1 -->
+                        <details
+                            class="group rounded-xl bg-background-light p-6 [&amp;_summary::-webkit-details-marker]:hidden open:bg-secondary/10 border border-gray-100">
+                            <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-text-main">
+                                <h3 class="font-bold">¿Cuánto puedo solicitar?</h3>
+                                <span class="relative size-5 shrink-0">
+                                    <span
+                                        class="material-symbols-outlined absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity">add</span>
+                                    <span
+                                        class="material-symbols-outlined absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity">remove</span>
+                                </span>
+                            </summary>
+                            <p class="mt-4 text-text-muted leading-relaxed">
+                                Puedes solicitar desde $2,000 hasta $50,000 pesos, dependiendo de tu capacidad de pago y
+                                antigüedad laboral. El sistema calculará tu oferta personalizada.
+                            </p>
+                        </details>
+                        <!-- FAQ Item 2 -->
+                        <details
+                            class="group rounded-xl bg-background-light p-6 [&amp;_summary::-webkit-details-marker]:hidden open:bg-secondary/10 border border-gray-100">
+                            <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-text-main">
+                                <h3 class="font-bold">¿Qué tasa de interés manejan?</h3>
+                                <span class="relative size-5 shrink-0">
+                                    <span
+                                        class="material-symbols-outlined absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity">add</span>
+                                    <span
+                                        class="material-symbols-outlined absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity">remove</span>
+                                </span>
+                            </summary>
+                            <p class="mt-4 text-text-muted leading-relaxed">
+                                Nuestras tasas son personalizadas y dependen de tu perfil crediticio, pero siempre son
+                                más bajas que las de un préstamo personal bancario tradicional o tarjetas de crédito.
+                                Verás la tasa exacta antes de aceptar.
+                            </p>
+                        </details>
+                        <!-- FAQ Item 3 -->
+                        <details
+                            class="group rounded-xl bg-background-light p-6 [&amp;_summary::-webkit-details-marker]:hidden open:bg-secondary/10 border border-gray-100">
+                            <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-text-main">
+                                <h3 class="font-bold">¿Revisan Buró de Crédito?</h3>
+                                <span class="relative size-5 shrink-0">
+                                    <span
+                                        class="material-symbols-outlined absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity">add</span>
+                                    <span
+                                        class="material-symbols-outlined absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity">remove</span>
+                                </span>
+                            </summary>
+                            <p class="mt-4 text-text-muted leading-relaxed">
+                                Hacemos una consulta suave que no afecta tu score para verificar identidad, pero tu
+                                historial crediticio no es el único factor determinante. Nos enfocamos más en tu
+                                estabilidad laboral.
+                            </p>
+                        </details>
+                        <!-- FAQ Item 4 -->
+                        <details
+                            class="group rounded-xl bg-background-light p-6 [&amp;_summary::-webkit-details-marker]:hidden open:bg-secondary/10 border border-gray-100">
+                            <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-text-main">
+                                <h3 class="font-bold">¿Cómo se realizan los pagos?</h3>
+                                <span class="relative size-5 shrink-0">
+                                    <span
+                                        class="material-symbols-outlined absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity">add</span>
+                                    <span
+                                        class="material-symbols-outlined absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity">remove</span>
+                                </span>
+                            </summary>
+                            <p class="mt-4 text-text-muted leading-relaxed">
+                                Los pagos se descuentan automáticamente de tu cuenta de nómina en las fechas acordadas,
+                                para que no tengas que preocuparte por recordar fechas de pago ni hacer transferencias.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <!-- CTA/Contact Section -->
+            <section class="py-16 bg-background-light">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div
+                        class="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 shadow-2xl sm:px-12 sm:py-20 text-center">
+                        <!-- Decorative background pattern -->
+                        <svg aria-hidden="true"
+                            class="absolute left-1/2 top-1/2 -z-10 h-[64rem] w-[64rem] -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(closest-side,white,transparent)]"
+                            viewbox="0 0 1024 1024">
+                            <circle cx="512" cy="512" fill="url(#gradient)" fill-opacity="0.25" r="512"></circle>
+                            <defs>
+                                <radialgradient id="gradient">
+                                    <stop stop-color="#ffffff"></stop>
+                                    <stop offset="1" stop-color="#ffffff"></stop>
+                                </radialgradient>
+                            </defs>
+                        </svg>
+                        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                            ¿Necesitas ayuda personalizada?
+                        </h2>
+                        <p class="mx-auto mt-6 max-w-lg text-lg text-green-100">
+                            Nuestro equipo de soporte está disponible para resolver tus dudas vía WhatsApp.
+                        </p>
+                        <div class="mt-10 flex justify-center gap-4">
+                            <button
+                                class="flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-base font-bold text-white shadow-lg hover:bg-[#20bd5a] transition-colors">
+                                <span class="text-xl">
+                                    <svg fill="currentColor" height="24" viewbox="0 0 24 24" width="24">
+                                        <!-- <path
+                                            d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.001.572 1.973.911 3.287.912h.001c3.181 0 5.768-2.586 5.768-5.766 0-1.545-.599-2.99-1.688-4.085-1.09-1.09-2.536-1.69-4.086-1.69l-.476-.32zm-7.66 12.046c1.472 2.617 4.298 4.382 7.545 4.382 4.793 0 8.686-3.893 8.686-8.686 0-4.793-3.893-8.686-8.686-8.686-4.793 0-8.686 3.893-8.686 8.686 0 1.954.647 3.766 1.748 5.234l-1.921 7.07 7.07-1.921zm18.397-12.046c0-6.985-5.681-12.666-12.668-12.666-6.986 0-12.667 5.681-12.667 12.666 0 2.231.583 4.318 1.597 6.138l-1.748 6.386 6.551-1.782c1.769.932 3.784 1.474 5.94 1.474 6.987 0 12.668-5.681 12.668-12.666-.001-3.385-1.32-6.568-3.673-8.917z">
+                                        </path> -->
+                                    </svg>
+                                </span>
+                                Contactar por WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="border-t border-gray-200 bg-white py-12">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="col-span-1 md:col-span-2">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
+                                <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+                            </div>
+                            <span class="text-xl font-bold tracking-tight text-text-main">NóminaApp</span>
+                        </div>
+                        <p class="text-text-muted max-w-sm">
+                            Soluciones financieras ágiles para empleados mexicanos.
+                            Tu bienestar financiero es nuestra prioridad.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-text-main mb-4">Legal</h3>
+                        <ul class="space-y-3 text-sm text-text-muted">
+                            <li><a class="hover:text-primary" href="#">Términos y Condiciones</a></li>
+                            <li><a class="hover:text-primary" href="#">Aviso de Privacidad</a></li>
+                            <li><a class="hover:text-primary" href="#">Buró de Entidades Financieras</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-text-main mb-4">Contacto</h3>
+                        <ul class="space-y-3 text-sm text-text-muted">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">mail</span>
+                                hola@nominaapp.mx
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">call</span>
+                                +52 55 1234 5678
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                Ciudad de México, CDMX
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-12 border-t border-gray-100 pt-8 text-center text-sm text-text-muted">
+                    <p>© 2026 NóminaApp. Todos los derechos reservados.</p>
+                    <p>Creado con ❤️ por IsaDevs</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

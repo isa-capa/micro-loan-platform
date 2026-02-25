@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Documentos Legales - Préstamos de Nómina</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b6a39",
+                        "primary-dark": "#064e2a",
+                        "primary-light": "#dcfce7",
+                        "background-light": "#f8fcfa",
+                        "background-dark": "#112119",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e24",
+                        "text-main": "#0e1b14",
+                        "text-secondary": "#4e9772",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: rgba(11, 106, 57, 0.05);
+        }
+
+        .sidebar-link.active {
+            background-color: #e7f3ed;
+            color: #0b6a39;
+        }
+
+        .sidebar-link.active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+            color: #0b6a39;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex overflow-hidden">
+    <aside
+        class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark flex flex-col h-screen fixed left-0 top-0 z-10 transition-transform duration-300">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700/50">
+            <div class="flex items-center gap-3">
+                <div class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shadow-sm border-2 border-primary/20"
+                    data-alt="Portrait of a smiling employee"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKjfOr2RTMxSVi-MWHlnK6u_yhnqtyLnYNKjQ6f2HdcITX6IGHfoynqj_Gwh8ogsozEefSfR82TuiBn1bsCTgf0S8DBXl3HWKbv1WAjB3XSryPTWa3yNDP8ffF4wW5Bw63vxXcqrDm6UcDfa4RUSESNqtnsTiYo3w8pd8vVwQkqTLVSwNG1yryNf2IDNCCtCvgHitMwR6kW_35EuagskTmu95F1XtPH8iytCRcWfjyAjstp-UFjLuQz8jyiEuQ-Z7fI1WCGuDxkDQ");'>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-text-main dark:text-white text-sm font-semibold leading-tight">Juan Pérez</h1>
+                    <p class="text-text-secondary dark:text-emerald-400/80 text-xs font-medium">ID: 84930</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <a class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg group text-slate-600 dark:text-slate-300"
+                href="general.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">home</span>
+                <span class="text-sm font-medium">Inicio</span>
+            </a>
+            <a class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg group text-slate-600 dark:text-slate-300"
+                href="applyForLoanP1.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">monetization_on</span>
+                <span class="text-sm font-medium">Solicitar préstamo</span>
+            </a>
+            <a class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg group text-slate-600 dark:text-slate-300"
+                href="controlPayments.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">table_chart</span>
+                <span class="text-sm font-medium">Mi corrida de pagos</span>
+            </a>
+            <a class="sidebar-link active flex items-center gap-3 px-3 py-2.5 rounded-lg group" href="LegalDoc.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">description</span>
+                <span class="text-sm font-medium">Documentos legales</span>
+            </a>
+            <a class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg group text-slate-600 dark:text-slate-300"
+                href="clientProfile.html">
+                <span
+                    class="material-symbols-outlined text-slate-500 group-hover:text-primary dark:text-slate-400">person</span>
+                <span class="text-sm font-medium">Perfil</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-100 dark:border-slate-700/50">
+            <a href="../../index.html"
+                class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400 transition-colors w-full rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="text-sm font-medium">Cerrar sesión</span>
+            </a>
+        </div>
+    </aside>
+    <main class="flex-1 ml-64 p-8 overflow-y-auto h-screen bg-background-light dark:bg-background-dark">
+        <div class="max-w-5xl mx-auto space-y-8">
+            <div class="flex justify-between items-end flex-wrap gap-4">
+                <div class="flex flex-col gap-1">
+                    <h2 class="text-3xl font-bold text-text-main dark:text-white tracking-tight">Documentos Legales</h2>
+                    <p class="text-text-secondary dark:text-emerald-400/80">Gestiona y descarga tus contratos y
+                        autorizaciones vigentes</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button
+                        class="bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/50 px-4 py-2.5 rounded-lg font-medium transition-all flex items-center gap-2 shadow-sm">
+                        <span class="material-symbols-outlined text-xl">folder_zip</span>
+                        <span>Descargar todo (ZIP)</span>
+                    </button>
+                </div>
+            </div>
+            <div
+                class="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 rounded-xl p-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 mt-0.5">verified_user</span>
+                <div>
+                    <h4 class="text-sm font-semibold text-blue-900 dark:text-blue-100">Área Segura y Encriptada</h4>
+                    <p class="text-sm text-blue-700 dark:text-blue-300 mt-0.5">Tus documentos están firmados
+                        digitalmente conforme a la NOM-151-SCFI-2016 y cuentan con validez legal. La comunicación está
+                        protegida con encriptación SSL de 256 bits.</p>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-text-main dark:text-white">Expediente Digital #84930-2023</h3>
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div
+                        class="p-5 border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="h-12 w-12 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400 flex-shrink-0">
+                                <span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-main dark:text-white text-lg">Contrato de Adhesión
+                                </h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">Préstamo personal con
+                                    descuento vía nómina</p>
+                                <div class="flex flex-wrap gap-2 items-center">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-800/30">
+                                        <span class="material-symbols-outlined text-[14px]">beenhere</span>
+                                        Firmado digitalmente
+                                    </span>
+                                    <span class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[14px]">schedule</span>
+                                        15 Ago 2023, 10:42 AM
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 md:border-l md:border-slate-100 dark:md:border-slate-800 md:pl-6">
+                            <button
+                                class="flex-1 md:flex-none text-slate-500 hover:text-primary hover:bg-green-50 dark:text-slate-400 dark:hover:text-emerald-400 dark:hover:bg-emerald-900/20 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-medium">
+                                <span class="material-symbols-outlined">visibility</span>
+                                Vista previa
+                            </button>
+                            <button
+                                class="flex-1 md:flex-none bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-medium shadow-sm">
+                                <span class="material-symbols-outlined text-lg">download</span>
+                                <span>PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="p-5 border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="h-12 w-12 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400 flex-shrink-0">
+                                <span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-main dark:text-white text-lg">Autorización de
+                                    Descuento</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">Instrucción irrevocable de
+                                    descuento a patrón</p>
+                                <div class="flex flex-wrap gap-2 items-center">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-800/30">
+                                        <span class="material-symbols-outlined text-[14px]">beenhere</span>
+                                        Firmado digitalmente
+                                    </span>
+                                    <span class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[14px]">schedule</span>
+                                        15 Ago 2023, 10:45 AM
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 md:border-l md:border-slate-100 dark:md:border-slate-800 md:pl-6">
+                            <button
+                                class="flex-1 md:flex-none text-slate-500 hover:text-primary hover:bg-green-50 dark:text-slate-400 dark:hover:text-emerald-400 dark:hover:bg-emerald-900/20 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-medium">
+                                <span class="material-symbols-outlined">visibility</span>
+                                Vista previa
+                            </button>
+                            <button
+                                class="flex-1 md:flex-none bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-medium shadow-sm">
+                                <span class="material-symbols-outlined text-lg">download</span>
+                                <span>PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="p-5 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="h-12 w-12 rounded-lg bg-red-50 text-red-600 flex items-center justify-center border border-red-100 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400 flex-shrink-0">
+                                <span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-text-main dark:text-white text-lg">Aviso de Privacidad
+                                </h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">Tratamiento de datos
+                                    personales y biométricos</p>
+                                <div class="flex flex-wrap gap-2 items-center">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-800/30">
+                                        <span class="material-symbols-outlined text-[14px]">beenhere</span>
+                                        Aceptado
+                                    </span>
+                                    <span class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[14px]">schedule</span>
+                                        14 Ago 2023, 09:15 AM
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 md:border-l md:border-slate-100 dark:md:border-slate-800 md:pl-6">
+                            <button
+                                class="flex-1 md:flex-none text-slate-500 hover:text-primary hover:bg-green-50 dark:text-slate-400 dark:hover:text-emerald-400 dark:hover:bg-emerald-900/20 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-medium">
+                                <span class="material-symbols-outlined">visibility</span>
+                                Vista previa
+                            </button>
+                            <button
+                                class="flex-1 md:flex-none bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-medium shadow-sm">
+                                <span class="material-symbols-outlined text-lg">download</span>
+                                <span>PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-3xl text-slate-400">gavel</span>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">REGULACIÓN</p>
+                        <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase">Cumplimiento CONDUSEF</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-3xl text-slate-400">lock_person</span>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">PRIVACIDAD</p>
+                        <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase">Protección Datos INAI</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-3xl text-slate-400">fingerprint</span>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">FIRMA ELECTRÓNICA</p>
+                        <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase">Estándar NOM-151</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="bg-surface-light dark:bg-surface-dark p-6 rounded-xl border border-slate-100 dark:border-slate-800 mt-6">
+                <div class="flex items-start gap-4">
+                    <div class="p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg text-amber-600 dark:text-amber-400">
+                        <span class="material-symbols-outlined">help</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-text-main dark:text-white mb-1">¿Tienes problemas con tus documentos?
+                        </h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Si encuentras algún error en la
+                            información o no puedes descargar tu contrato, contacta a nuestro equipo legal.</p>
+                        <a class="text-primary hover:text-primary-dark text-sm font-medium flex items-center gap-1"
+                            href="#">
+                            Contactar soporte
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <footer class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 text-center pb-4">
+                <p class="text-sm text-slate-500 dark:text-slate-400">© 2026 NóminaApp. Todos los derechos reservados.
+                </p>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Creado con ❤️ por IsaDevs</p>
+            </footer>
+        </div>
+    </main>
+
+</body>
+
+</html>
